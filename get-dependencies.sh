@@ -6,24 +6,42 @@ ARCH=$(uname -m)
 
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-# pacman -Syu --noconfirm PACKAGESHERE
+pacman -Syu --noconfirm \
+	dconf              \
+	desktop-file-utils \
+	git                \
+	gtk4               \
+	hicolor-icon-theme \
+	libadwaita         \
+	python             \
+	python-gobject     \
+	xdg-utils
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
 get-debloated-pkgs --add-common --prefer-nano
 
-# Comment this out if you need an AUR package
-#make-aur-package PACKAGENAME
+echo "Building Libre Menu Editor from source..."
+echo "---------------------------------------------------------------"
+git clone https://codeberg.org/libre-menu-editor/libre-menu-editor ./LibreMenuEditor
+(
+	cd ./LibreMenuEditor
 
-# If the application needs to be manually built that has to be done down here
+	git fetch --tags origin
+	TAG=$(git tag --sort=-v:refname | grep -viE 'rc|alpha|beta|pre' | head -1)
+	git checkout "$TAG"
+	echo "${TAG#v}" > ~/version
 
-# if you also have to make nightly releases check for DEVEL_RELEASE = 1
-#
-# if [ "${DEVEL_RELEASE-}" = 1 ]; then
-# 	nightly build steps
-# else
-# 	regular build steps
-# fi
+	make install
+)
 
-# Note that when building manually, you want to output the version of the
-# application to a ~/version file and remove VERSION from make-appimage.sh
+# Upstream installs /usr/bin/libre-menu-editor as a symlink to main.py in
+# /usr/share. Replace it with a launcher that resolves the library directory
+# relative to SHARUN_DIR, keeping main.py in its own directory so its relative
+# imports and data lookups (modules, defaults, locales, icons) still work.
+rm -f /usr/bin/libre-menu-editor
+cat > /usr/bin/libre-menu-editor <<'EOF'
+#!/bin/sh
+exec "${SHARUN_DIR:-/usr}/share/libre-menu-editor/main.py" "$@"
+EOF
+chmod +x /usr/bin/libre-menu-editor /usr/share/libre-menu-editor/main.py

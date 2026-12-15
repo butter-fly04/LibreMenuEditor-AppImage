@@ -1,19 +1,19 @@
 <div align="center">
 
-# TEMPLATE-AppImage 🐧
+# LibreMenuEditor-AppImage 🐧
 
-[![GitHub Downloads](https://img.shields.io/github/downloads/pkgforge-dev/TEMPLATE-AppImage/total?logo=github&label=GitHub%20Downloads)](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest)
-[![CI Build Status](https://github.com/pkgforge-dev/TEMPLATE-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest)
-[![Latest Stable Release](https://img.shields.io/github/v/release/pkgforge-dev/TEMPLATE-AppImage)](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest)
+[![GitHub Downloads](https://img.shields.io/github/downloads/butter-fly04/LibreMenuEditor-AppImage/total?logo=github&label=GitHub%20Downloads)](https://github.com/butter-fly04/LibreMenuEditor-AppImage/releases/latest)
+[![CI Build Status](https://github.com/butter-fly04/LibreMenuEditor-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/butter-fly04/LibreMenuEditor-AppImage/releases/latest)
+[![Latest Stable Release](https://img.shields.io/github/v/release/butter-fly04/LibreMenuEditor-AppImage)](https://github.com/butter-fly04/LibreMenuEditor-AppImage/releases/latest)
 
 <p align="center">
-  <img src="https://github.com/pkgforge-dev.png" width="128" />
+  <img src="https://codeberg.org/libre-menu-editor/libre-menu-editor/raw/branch/main/export/share/icons/hicolor/scalable/apps/page.codeberg.libre_menu_editor.LibreMenuEditor.svg" width="128" />
 </p>
 
 
 | Latest Stable Release | Upstream URL |
 | :---: | :---: |
-| [Click here](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest) | [Click here](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| [Click here](https://github.com/butter-fly04/LibreMenuEditor-AppImage/releases/latest) | [Click here](https://codeberg.org/libre-menu-editor/libre-menu-editor) |
 
 </div>
 
