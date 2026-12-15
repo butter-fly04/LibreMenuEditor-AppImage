@@ -25,14 +25,16 @@ quick-sharun /usr/bin/libre-menu-editor \
 
 # Ensure the interpreter shebang and executable bit survive deployment so the
 # bundled Python is used regardless of the host
-sed -i '1s|^#!/usr/bin/python3|#!/usr/bin/env python|' ./AppDir/share/libre-menu-editor/main.py
+sed -i -e '1s|^#!/usr/bin/python3$|#!/usr/bin/env python3|' \
+       -e '1s|^#!/usr/bin/env python$|#!/usr/bin/env python3|' \
+       ./AppDir/share/libre-menu-editor/main.py
 chmod +x ./AppDir/share/libre-menu-editor/main.py
 
 # Sanity checks
 test -x ./AppDir/bin/libre-menu-editor
 test -f ./AppDir/bin/xdg-open
 test -f ./AppDir/share/libre-menu-editor/modules/gui.py
-[ "$(head -n 1 ./AppDir/share/libre-menu-editor/main.py)" = '#!/usr/bin/env python' ]
+[ "$(head -n 1 ./AppDir/share/libre-menu-editor/main.py)" = '#!/usr/bin/env python3' ]
 
 # Turn AppDir into AppImage
 quick-sharun --make-appimage
